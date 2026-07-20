@@ -1,0 +1,179 @@
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#080808"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Shiny Hunt Tracker</title>
+</head><body><main class="app-shell">
+<section id="profileSwitcher" class="profile-switcher" aria-label="Benutzerprofil">
+  <div class="profile-switcher-row">
+  <button id="profileButton" class="profile-button" type="button" aria-haspopup="dialog">
+    <span id="profileAvatar" class="profile-avatar">D</span>
+    <span class="profile-copy">
+      <small>AKTIVER SPIELER</small>
+      <strong id="profileName">Player 1</strong>
+    </span>
+    <span class="profile-chevron">⌄</span>
+  </button>
+  <button id="profileQuickAdd" class="profile-quick-add" type="button">＋ Spieler</button>
+</div>
+</section>
+
+<header class="topbar"><div><div class="eyebrow">SHINY HUNT TRACKER</div><h1>Meine Shiny Hunts</h1></div><button id="settingsBtn" class="icon-btn" type="button" aria-label="Einstellungen öffnen">⚙️</button></header>
+<div id="homeView" class="app-view">
+
+<section class="card active-hunts-card"><div class="section-head"><div><span class="section-kicker">LAUFENDE PROJEKTE</span><h2>Aktive Hunts</h2></div><button id="newHuntBtn" class="save-btn compact">+ Neuer Hunt</button></div><div class="hunt-tools"><input id="activeSearch" type="search" placeholder="Aktive Hunts durchsuchen"><select id="activeSort"><option value="recent">Zuletzt gespielt</option><option value="name">Alphabetisch</option><option value="count">Meiste Checks</option><option value="oldest">Älteste zuerst</option></select></div><div id="activeHuntsList" class="active-hunts-list"></div></section>
+
+<section id="currentHuntSection" class="hidden">
+<section class="hero card"><div class="hero-title"><div class="hunt-image-wrap"><img id="heroImage" class="hunt-image hidden"><div id="heroFallback" class="shiny-fallback">✦✦✦</div></div><div class="hero-copy"><span id="huntTypeKicker" class="section-kicker">AKTUELLER HUNT</span><h2 id="huntName"></h2><p id="versionLabel"></p><p id="oddsLabel"></p><small id="oddsExplanation" class="odds-explanation">100 % entsprechen den eingestellten Odds</small></div><button id="editHuntBtn" class="icon-btn">✎</button></div></section>
+<section id="directStats" class="stats-grid"><article class="card stat"><span id="countLabel">RESETS</span><strong id="count">0</strong><small id="lastUpdate">Noch kein Check</small></article><article class="card stat"><span>ZEIT</span><strong id="timer">00:00:00</strong><small id="timerState">Pausiert</small></article><article class="card stat wide"><span>ODDS-FORTSCHRITT</span><strong id="chance">0,00 %</strong><div class="progress-track"><div id="chanceProgress" class="progress-bar"></div></div><small id="nextMilestone"></small></article></section>
+<section id="wildStats" class="wild-layout hidden"><article class="card wild-counter-card"><span class="section-kicker">ALLE BEGEGNUNGEN</span><strong id="totalEncounters">0</strong><small id="wildLastUpdate">Noch keine Begegnung</small></article><article class="card wild-counter-card"><span id="targetPokemonLabel" class="section-kicker">ZIEL-POKÉMON</span><strong id="targetEncounters">0</strong><div class="encounter-rate">
+      <small id="observedRate">0 von 0 Begegnungen</small>
+      <small id="observedRateComparison">Aktuelle Quote: –</small>
+    </div></article><article class="card chance-card"><span class="section-kicker">GEBIETS-ODDS-FORTSCHRITT</span><strong id="areaShinyChance">0,00 %</strong><div class="progress-track progress-large"><div id="areaShinyProgress" class="progress-bar"></div></div><div class="chance-details"><small>Alle Begegnungen im Verhältnis zu den Odds</small><small id="areaChanceMilestone"></small></div></article><article class="card chance-card"><span id="targetChanceLabel" class="section-kicker">ZIEL-ODDS-FORTSCHRITT</span><strong id="targetShinyChance">0,00 %</strong><div class="progress-track progress-large"><div id="targetShinyProgress" class="progress-bar"></div></div><div class="chance-details"><small id="targetChanceInfo"></small><small id="targetChanceMilestone"></small></div></article><article class="card stat wild-time-card">
+      <span>ZEIT</span>
+      <div class="wild-time-value">
+        <strong id="wildTimer">00:00:00</strong>
+        <small id="wildTimerState">Pausiert</small>
+      </div>
+    </article></section>
+<section class="controls card"><div id="directControls"><div class="button-grid direct-button-grid"><button class="count-btn positive primary-counter" data-inc="1">+1</button><button class="count-btn correction primary-counter" data-inc="-1">−1</button><button id="pauseBtn" class="count-btn neutral counter-secondary-row">Fortsetzen</button></div><button id="foundBtn" class="found-btn">✦ ✦ ✦ Shiny gefunden!</button></div><div id="itemControls" class="hidden"><div class="button-grid direct-button-grid"><button class="count-btn positive primary-counter" data-item-inc="1">+1</button><button class="count-btn correction primary-counter" data-item-inc="-1">−1</button><button id="itemPauseBtn" class="count-btn neutral counter-secondary-row">Fortsetzen</button></div><button id="itemFoundBtn" class="found-btn item-found-btn">🎒 Item gefunden</button></div><div id="casinoControls" class="hidden"><div class="button-grid casino-button-grid"><button class="count-btn positive primary-counter" data-inc="1">+1</button><button class="count-btn correction primary-counter" data-inc="-1">−1</button><button id="casinoBatchBtn" class="count-btn casino-batch casino-batch-large">+ <span id="casinoBatchAmount">10</span></button><button id="casinoPauseBtn" class="count-btn neutral casino-pause-row">Fortsetzen</button></div><button id="casinoFoundBtn" class="found-btn">✦ ✦ ✦ Shiny gefunden!</button></div><div id="wildControls" class="hidden"><div class="wild-button-grid"><button id="addTargetBtn" class="count-btn positive">+ <span id="targetButtonName">Ziel</span></button><button id="addOtherBtn" class="count-btn neutral">+ Andere</button><button id="removeTargetBtn" class="count-btn correction">− <span id="removeTargetButtonName">Ziel</span></button><button id="removeOtherBtn" class="count-btn correction">− Andere</button></div><button id="targetFoundBtn" class="found-btn">✦ ✦ ✦ Ziel-Shiny gefunden!</button><button id="randomFoundBtn" class="found-btn secondary-found">✦ Zufälliges Shiny gefunden</button><button id="wildPauseBtn" class="count-btn neutral full-btn">Fortsetzen</button></div><button id="deleteActiveHuntBtn" class="danger-link">Aktiven Hunt löschen</button></section>
+</section>
+
+</div>
+<section id="historyView" class="card history-card app-view hidden"><div class="section-head"><div><span class="section-kicker">SAMMLUNG</span><h3>Shiny-Historie</h3></div><button id="historyBackBtn" class="icon-btn" type="button" aria-label="Zurück zur Übersicht">←</button></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Historie durchsuchen"><select id="historyTypeFilter"><option value="all">Alle Shinys</option><option value="target">Hunt-Shinys</option><option value="wild">Wild-Shinys</option><option value="random">Random Shinys</option><option value="direct">Direct Shinys</option><option value="casino">Casino Shinys</option></select><select id="historyFilter"><option value="all">Alle Versionen</option></select></div><div id="historyList" class="history-list"></div></section>
+<section id="statsView" class="app-view hidden">
+<div class="dashboard-hero"><span class="section-kicker">DEIN DASHBOARD</span><h2>Gesamtüberblick</h2><p>Alle Funde, Checks und Hunt-Zeiten auf einen Blick.</p></div>
+<section class="summary card dashboard-summary"><div class="section-head"><div><span class="section-kicker">GESAMTSTATISTIK</span><h2>Deine Shiny-Reise</h2></div><select id="summaryVersionFilter"><option value="all">Alle Versionen</option></select></div><div class="summary-grid dashboard-main-grid">
+<button id="openHistoryFromSummary" class="summary-stat-link" type="button" aria-label="Shiny-Historie öffnen"><span>Shinys</span><strong id="totalShinys">0</strong><small>Historie öffnen</small></button>
+<button id="openChecksTimeline" class="summary-stat-link" type="button" aria-label="Check-Verlauf öffnen"><span>Checks gesamt</span><strong id="totalChecks">0</strong><small>Verlauf öffnen</small></button>
+<button id="openTimeTimeline" class="summary-stat-link" type="button" aria-label="Zeit-Verlauf öffnen"><span>Zeit gesamt</span><strong id="totalTime">00:00:00</strong><small>Verlauf öffnen</small></button>
+<button id="openItemsFromSummary" class="summary-stat-link item-summary-link" type="button" aria-label="Item-Bereich öffnen"><span>🎒 Items</span><strong id="totalItems">0</strong><small>Item-Bereich öffnen</small></button>
+</div><div id="lifetimeRate" class="lifetime-rate"><span>Noch keine Lifetime-Quote</span></div></section>
+<section class="dashboard-detail-grid">
+<button id="openTargetShinys" class="card dashboard-detail dashboard-detail-button" type="button"><span>Hunt-Shinys</span><strong id="targetShinyTotal">0</strong><small>Gefilterte Historie öffnen</small></button>
+<button id="openRandomShinys" class="card dashboard-detail dashboard-detail-button" type="button"><span>Random Shinys</span><strong id="randomShinyTotal">0</strong><small>Zufallsfunde öffnen</small></button>
+<button id="openActiveHunts" class="card dashboard-detail dashboard-detail-button" type="button"><span>Aktive Hunts</span><strong id="activeHuntTotal">0</strong><small>Direkt zu deinen Hunts</small></button>
+<article class="card dashboard-detail"><span>Ø Checks pro Shiny</span><strong id="averageChecks">–</strong><small>Über alle angezeigten Funde</small></article>
+</section>
+<section class="card dashboard-records"><div class="section-head"><div><span class="section-kicker">HUNT-ÜBERBLICK</span><h3>Deine bisherigen Werte</h3></div></div><div class="record-list">
+<button id="fastestHuntCard" class="record-button record-button-with-image" type="button"><span id="fastestHuntImage" class="record-image-slot" aria-hidden="true">✦</span><span class="record-copy"><span>Schnellster Hunt</span><strong id="fastestHunt">Noch kein Fund</strong><small>Eintrag ansehen</small></span></button>
+<button id="longestHuntCard" class="record-button record-button-with-image" type="button"><span id="longestHuntImage" class="record-image-slot" aria-hidden="true">✦</span><span class="record-copy"><span>Längster Hunt</span><strong id="longestHunt">Noch kein Fund</strong><small>Eintrag ansehen</small></span></button>
+<div class="record-static"><span>Ø Zeit pro Shiny</span><strong id="averageTime">–</strong></div>
+</div></section>
+<section id="lastHuntSection" class="card last-hunt-card hidden">
+  <div class="section-head"><div><span class="section-kicker">SCHNELL WEITERMACHEN</span><h3>Zuletzt gespielter Hunt</h3></div></div>
+  <button id="openLastHunt" class="last-hunt-button" type="button">
+    <div id="lastHuntMedia" class="last-hunt-media"></div>
+    <div class="last-hunt-copy">
+      <span id="lastHuntType" class="hunt-type-pill">Wild</span>
+      <strong id="lastHuntName">–</strong>
+      <small id="lastHuntMeta">–</small>
+      <div class="last-hunt-progress-row"><b id="lastHuntProgress">–</b><strong id="lastHuntPercent">0 %</strong></div>
+      <div class="last-hunt-progress-track" aria-hidden="true"><span id="lastHuntProgressFill"></span></div>
+    </div>
+    <span class="last-hunt-arrow">›</span>
+  </button>
+  <button id="resumeLastHunt" class="save-btn last-hunt-resume" type="button">▶ Hunt fortsetzen</button>
+</section>
+</section>
+<section id="itemsView" class="app-view hidden">
+<div class="dashboard-hero"><span class="section-kicker">ITEM HUNTS</span><h2>Deine Item-Jagd</h2><p>Fänge und Zeiten werden getrennt von deinen Shiny-Statistiken ausgewertet.</p></div>
+<section class="summary card dashboard-summary"><div class="section-head"><div><span class="section-kicker">ITEM-STATISTIK</span><h2>Item-Überblick</h2></div><button id="itemsBackBtn" class="icon-btn" type="button">←</button></div>
+<div class="summary-grid dashboard-main-grid item-stats-grid"><article class="summary-stat-link static-summary"><span>Items</span><strong id="itemFoundTotal">0</strong><small>Gefundene Items</small></article><article class="summary-stat-link static-summary"><span>Fänge gesamt</span><strong id="itemCaughtTotal">0</strong><small>Pokémon mit Itemchance</small></article><article class="summary-stat-link static-summary"><span>Zeit gesamt</span><strong id="itemTimeTotal">00:00:00</strong><small>Nur Item-Hunts</small></article><article class="summary-stat-link static-summary"><span>Ø Fänge je Item</span><strong id="itemAverageCaught">–</strong><small>Durchschnitt bis zum Fund</small></article></div></section>
+<section class="card active-hunts-card"><div class="section-head"><div><span class="section-kicker">AKTIV</span><h3>Laufende Item-Hunts</h3></div><button id="newItemHuntBtn" class="save-btn compact">+ Item Hunt</button></div><div id="activeItemHuntsList" class="active-hunts-list"></div></section>
+<section class="card history-card"><div class="section-head"><div><span class="section-kicker">ITEM-SAMMLUNG</span><h3>Gefundene Items</h3></div></div><div id="itemHistoryList" class="history-list"></div></section>
+</section>
+<section id="settingsView" class="app-view hidden">
+<div class="view-heading"><span class="section-kicker">APP</span><h2>Einstellungen</h2><p>Feedback, Backup und lokale Datenverwaltung.</p></div>
+<section class="card settings-page-card">
+<label class="toggle-row"><span>Ton-Feedback</span><input id="soundToggle" type="checkbox" checked></label>
+<label class="toggle-row"><span>Vibration versuchen</span><input id="vibrateToggle" type="checkbox" checked></label>
+<button id="saveAppSettingsBtn" type="button" class="save-btn">Einstellungen speichern</button>
+<div class="settings-divider"></div>
+<div><span class="section-kicker">BACKUP</span><h3>Daten sichern</h3></div>
+<button id="exportBackupBtn" type="button" class="save-btn">Backup erstellen</button>
+<label class="file-button">Backup wiederherstellen<input id="importBackupInput" type="file" accept="application/json,.json"></label>
+<small id="lastBackupLabel">Noch kein Backup erstellt</small>
+<div class="settings-divider"></div>
+<button id="resetAllDataBtn" type="button" class="destructive-btn">Alle App-Daten vollständig löschen</button>
+
+<div id="settingsPlayers" class="settings-player-card">
+  <div>
+    <span class="section-kicker">PROFILE</span>
+    <h3>Spieler verwalten</h3>
+    <p>Neue Spieler anlegen oder bestehende Profile umbenennen.</p>
+  </div>
+  <button id="settingsManagePlayers" type="button" class="secondary-button">Spieler verwalten</button>
+</div>
+</section>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Hauptnavigation">
+  <button id="statsTabBtn" class="nav-tab active" type="button" aria-label="Statistik"><span class="nav-icon">▥</span><b>Statistik</b></button>
+  <button id="homeTabBtn" class="nav-tab" type="button" aria-label="Hunts"><span class="nav-icon">⌂</span><b>Hunts</b></button>
+  <button id="historyTabBtn" class="nav-tab" type="button" aria-label="Historie"><span class="nav-icon">✦</span><b>Historie</b></button>
+  <button id="settingsTabBtn" class="nav-tab" type="button" aria-label="Einstellungen"><span class="nav-icon">⚙</span><b>Einstellungen</b></button>
+</nav>
+
+
+<dialog id="timelineDialog"><section class="dialog-card timeline-dialog-card"><div class="section-head"><div><span id="timelineKicker" class="section-kicker">STATISTIK</span><h3 id="timelineTitle">Verlauf</h3></div><button id="closeTimelineBtn" class="icon-btn" type="button" aria-label="Schließen">✕</button></div><p id="timelineIntro" class="timeline-intro"></p><div id="timelineList" class="timeline-list"></div></section></dialog>
+
+<dialog id="huntDialog"><form method="dialog" class="dialog-card"><div class="section-head"><h3 id="huntDialogTitle">Neuer Hunt</h3><button class="icon-btn" value="cancel">✕</button></div><label>Hunt-Name<input id="huntNameInput" maxlength="40" placeholder="z. B. Tragosso Hunt"></label><label>Hunt-Art<select id="huntTypeSelect"><option value="direct">Direkter Hunt</option><option value="casino">Casino</option><option value="wild">Wild Encounter</option><option value="item">Item Hunt</option></select></label><label id="targetPokemonWrap">Ziel-Pokémon<input id="targetPokemonInput" maxlength="40" placeholder="z. B. Tragosso"></label><label id="itemNameWrap" class="hidden">Gesuchtes Item<input id="itemNameInput" maxlength="40" placeholder="z. B. Glücksei oder Knochen"></label><label id="itemChanceWrap" class="hidden">Itemchance (%)<input id="itemChanceInput" type="number" min="0.01" max="100" step="0.01" placeholder="z. B. 5"><small class="field-help">Die Odds und der Fortschrittsbalken werden daraus automatisch berechnet.</small></label><label id="casinoBatchWrap" class="hidden">Pokémon pro Durchgang<input id="casinoBatchInput" type="number" min="2" max="999" value="10"></label>
+    <label id="spawnRateWrap" class="hidden">Erwartete Begegnungsquote des Ziel-Pokémon (%)
+      <input id="spawnRateInput" type="number" min="0.01" max="100" step="0.01" placeholder="z. B. 10">
+      <small class="field-help">Optional – wird mit deiner tatsächlich beobachteten Quote verglichen.</small>
+    </label><label>Pokémon-Version<input id="versionInput" maxlength="50" placeholder="z. B. Pokémon Feuerrot"></label><label id="oddsInputWrap">Shiny-Odds<input id="oddsInput" type="number" min="2" step="0.000001" value="8192"></label><label>Optionales Bild<input id="huntImageInput" type="file" accept="image/*"></label><label>Optionale Notiz<textarea id="huntNoteInput" maxlength="240"></textarea></label><button id="saveHuntBtn" class="save-btn" value="default">Hunt speichern</button></form></dialog>
+<dialog id="randomShinyDialog"><form method="dialog" class="dialog-card"><div class="section-head"><h3>Zufälliges Shiny</h3><button class="icon-btn" value="cancel">✕</button></div><label>Pokémon-Name<input id="randomShinyName" maxlength="40"></label><label>Bild<input id="randomShinyImageInput" type="file" accept="image/*"></label><label>Notiz<textarea id="randomShinyNote" maxlength="240"></textarea></label><button id="saveRandomShinyBtn" class="save-btn" value="default">Speichern und Hunt fortsetzen</button></form></dialog>
+
+<dialog id="historyEditDialog"><form method="dialog" class="dialog-card"><div class="section-head"><div><span class="section-kicker">HISTORIE</span><h3>Eintrag bearbeiten</h3></div><button class="icon-btn" value="cancel">✕</button></div><label>Pokémon-Name<input id="historyNameInput" maxlength="40"></label><label id="historyParentHuntWrap">Zugehöriger Hunt-Name<input id="historyParentHuntInput" maxlength="40" placeholder="z. B. Knogga Hunt"><small class="field-help">Ändert die Bezeichnung auch bei allen verknüpften Random Shinys.</small></label><label>Pokémon-Version<input id="historyVersionInput" maxlength="50"></label><label>Shiny-Odds<input id="historyOddsInput" type="number" min="2" step="0.000001"></label><label id="historyCountWrap">Checks / Resets<input id="historyCountInput" type="number" min="0" step="1"></label><label id="historyTotalWrap" class="hidden">Alle Begegnungen<input id="historyTotalInput" type="number" min="0" step="1"></label><label id="historyTargetWrap" class="hidden">Ziel-Begegnungen<input id="historyTargetInput" type="number" min="0" step="1"></label><label>Spielzeit (HH:MM:SS)<input id="historyDurationInput" inputmode="numeric" placeholder="00:00:00"></label><label>Bild ersetzen<input id="historyImageInput" type="file" accept="image/*"></label><label class="toggle-row"><span>Vorhandenes Bild entfernen</span><input id="historyRemoveImage" type="checkbox"></label><label>Notiz<textarea id="historyNoteInput" maxlength="240"></textarea></label><div class="dialog-actions"><button id="deleteHistoryBtn" type="button" class="destructive-btn">Eintrag löschen</button><button id="saveHistoryBtn" class="save-btn" value="default">Änderungen speichern</button></div></form></dialog>
+
+<div id="toast" role="status"></div>
+<dialog id="historyDetailDialog" class="sheet-dialog history-detail-dialog">
+  <form method="dialog" class="dialog-card history-detail-card">
+    <button class="dialog-close" value="cancel" aria-label="Schließen">×</button>
+    <div id="historyDetailContent"></div>
+    <div class="dialog-actions">
+      <button id="historyDetailEdit" type="button" class="secondary-button">Bearbeiten</button>
+      <button value="cancel" class="primary-button">Schließen</button>
+    </div>
+  </form>
+</dialog>
+
+
+<dialog id="profileDialog" class="sheet-dialog profile-dialog">
+  <form method="dialog" class="dialog-card profile-dialog-card">
+    <button class="dialog-close" value="cancel" aria-label="Schließen">×</button>
+    <div class="dialog-title">
+      <span class="section-kicker">BENUTZER</span>
+      <h2>Profil auswählen</h2>
+      <p>Jedes Profil hat eigene Hunts, Historie und Statistiken.</p>
+    </div>
+    <div id="profileList" class="profile-list"></div>
+    <button id="addProfileButton" type="button" class="secondary-button profile-add-button">＋ Neues Profil</button>
+  </form>
+</dialog>
+
+<dialog id="profileEditorDialog" class="sheet-dialog profile-editor-dialog">
+  <form id="profileEditorForm" method="dialog" class="dialog-card">
+    <button class="dialog-close" value="cancel" aria-label="Schließen">×</button>
+    <div class="dialog-title">
+      <span class="section-kicker">PROFIL</span>
+      <h2 id="profileEditorTitle">Neues Profil</h2>
+    </div>
+    <label class="field">
+      <span>Name</span>
+      <input id="profileNameInput" maxlength="24" required placeholder="z. B. Player 2 oder Leon">
+    </label>
+    <label class="field">
+      <span>Symbol</span>
+      <input id="profileEmojiInput" maxlength="2" placeholder="✨">
+    </label>
+    <div class="dialog-actions profile-editor-actions">
+      <button id="profileDeleteButton" type="button" class="danger-button hidden">Profil löschen</button>
+      <button value="cancel" class="secondary-button">Abbrechen</button>
+      <button id="saveProfileButton" type="submit" class="primary-button">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body></html>
