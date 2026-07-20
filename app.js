@@ -432,8 +432,10 @@ $("openItemsFromSummary").onclick=()=>showView("items");$("itemsBackBtn").onclic
 
 function openRecordCard(card){
   const id=card?.dataset?.historyId;
-  if(!id)return;
-  openHistoryDetail(id);
+  if(!id){toast("Noch kein Historieneintrag vorhanden");return;}
+  const entry=state.history.find(item=>item.id===id);
+  if(!entry){toast("Der Historieneintrag wurde nicht gefunden");return;}
+  openHistoryDetail(entry.id);
 }
 $("fastestHuntCard").onclick=()=>openRecordCard($("fastestHuntCard"));
 $("longestHuntCard").onclick=()=>openRecordCard($("longestHuntCard"));
